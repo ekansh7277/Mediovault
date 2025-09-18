@@ -43,10 +43,16 @@ export default function MedicalHistoryForm({ entry, onClose }: MedicalHistoryFor
 
   const mutation = useMutation({
     mutationFn: async (data: InsertMedicalHistory) => {
+      // Ensure dates are properly formatted for API
+      const payload = {
+        ...data,
+        visitDate: data.visitDate ? new Date(data.visitDate).toISOString() : undefined,
+      };
+      
       if (entry) {
-        return await apiRequest("PUT", `/api/medical-history/${entry.id}`, data);
+        return await apiRequest("PUT", `/api/medical-history/${entry.id}`, payload);
       } else {
-        return await apiRequest("POST", "/api/medical-history", data);
+        return await apiRequest("POST", "/api/medical-history", payload);
       }
     },
     onSuccess: () => {

@@ -45,10 +45,17 @@ export default function PrescriptionForm({ prescription, onClose }: Prescription
 
   const mutation = useMutation({
     mutationFn: async (data: InsertPrescription) => {
+      // Ensure dates are properly formatted for API
+      const payload = {
+        ...data,
+        startDate: data.startDate ? new Date(data.startDate).toISOString() : undefined,
+        endDate: data.endDate ? new Date(data.endDate).toISOString() : undefined,
+      };
+      
       if (prescription) {
-        return await apiRequest("PUT", `/api/prescriptions/${prescription.id}`, data);
+        return await apiRequest("PUT", `/api/prescriptions/${prescription.id}`, payload);
       } else {
-        return await apiRequest("POST", "/api/prescriptions", data);
+        return await apiRequest("POST", "/api/prescriptions", payload);
       }
     },
     onSuccess: () => {
