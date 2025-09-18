@@ -1,0 +1,64 @@
+You are an expert full-stack developer. Build a complete project called **MediVault – Centralized Patient Database System** with the following requirements:
+
+### Tech Stack
+- Backend: Java + Spring Boot (REST APIs)
+- Frontend: React.js (use Tailwind CSS for styling)
+- Database: PostgreSQL
+
+### Core Features
+1. **User Authentication (Login/Signup)**
+   - Role-based (Admin, Doctor).
+   - JWT-based authentication.
+
+2. **Patient Management**
+   - Add patient (name, age, gender, contact, address, etc.).
+   - View all patients in a table.
+   - Search patients by name, ID, or contact.
+   - Edit patient details.
+   - Delete patient.
+
+3. **Prescription Management**
+   - Add prescriptions linked to patients.
+   - View prescriptions in patient profile.
+
+4. **Medical History**
+   - Store and retrieve patient visit history, diagnoses, and treatments.
+
+5. **Export/Reports**
+   - Export patient data to PDF/Excel.
+
+### Backend Requirements (Spring Boot)
+- Use `Spring Web`, `Spring Data JPA`, `Spring Security`, `Spring Boot Starter JWT`.
+- Entities: `User`, `Patient`, `Prescription`, `MedicalHistory`.
+- REST APIs:
+  - Auth APIs (`/auth/register`, `/auth/login`).
+  - Patient APIs (`/patients` – CRUD).
+  - Prescription APIs (`/prescriptions` – CRUD, linked to patient).
+  - Medical History APIs.
+- Connect to **PostgreSQL** using Spring Data JPA + Hibernate.
+
+### Frontend Requirements (React.js)
+- Login/Signup pages.
+- Dashboard with sidebar navigation (Patients, Prescriptions, Reports).
+- Patient management UI:
+  - Form for adding/editing patients.
+  - Table view with search, edit, delete.
+- Prescription form & listing per patient.
+- Simple analytics dashboard (total patients, prescriptions, etc.).
+
+### Database (PostgreSQL)
+- Database name: `medivault_db`
+- Tables: `users`, `patients`, `prescriptions`, `medical_history`.
+
+### Project Setup
+- Provide folder structure:
+  - `backend/` → Spring Boot project
+  - `frontend/` → React.js project
+- Include sample environment configs (`application.properties` for Spring Boot, `.env` for React).
+- Provide build/run instructions (Maven for backend, npm for frontend).
+
+### Extra
+- Ensure code is clean, well-structured, and beginner-friendly.
+- Add comments in important files.
+- Use REST best practices (`/api/v1/...`).
+- Make authentication secure (JWT + password hashing with BCrypt).
